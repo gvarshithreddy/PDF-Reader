@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: theme('colors.stone.50'); 
+}
+
+/* Strip native browser styling */
+.vertical-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+/* Style the line (Track) */
+.vertical-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px; 
+  background: rgba(168, 162, 158, 0.4); 
+  border-radius: 999px;
+}
+
+/* Style the dragging button (Thumb) */
+.vertical-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #f59e0b; 
+  cursor: pointer;
+  margin-top: -8px; 
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  
+  /* ✅ GPU Hardware Acceleration for buttery smoothness */
+  will-change: transform;
+  /* ✅ Micro-transition smooths out input sensor jitter */
+  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease;
+}
+
+.vertical-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15); 
+  background: #d97706; /* Slightly darker amber on hover */
+}
+
+/* Firefox Support */
+.vertical-slider::-moz-range-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(168, 162, 158, 0.4);
+  border-radius: 999px;
+}
+
+.vertical-slider::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #f59e0b;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  will-change: transform;
+  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease;
+}
+
+.vertical-slider::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  background: #d97706;
+}
